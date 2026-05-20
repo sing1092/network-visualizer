@@ -1,0 +1,70 @@
+          role="presentation"
+        >
+          <div
+            className="pointer-events-auto absolute left-3 top-3 z-[40] flex items-center gap-0.5 rounded-2xl border border-slate-300/90 bg-white/93 px-1 py-1 shadow-[0_10px_36px_-14px_rgba(15,23,42,0.28)] backdrop-blur-sm"
+            role="toolbar"
+            aria-label="패킷 흐름 제어"
+            onClick={(e) => e.stopPropagation()}
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className={`flex h-9 w-9 items-center justify-center rounded-xl border text-slate-800 hover:bg-slate-100/90 ${
+                showGlobalPacketFlow
+                  ? 'border-emerald-400/70 bg-emerald-50/90 shadow-[0_0_0_1px_rgba(52,211,153,0.25)]'
+                  : 'border-transparent hover:border-slate-300'
+              }`}
+              title={
+                showGlobalPacketFlow
+                  ? '전체 패킷 흐름 끄기 (완료된 장비만 표시)'
+                  : '전체 패킷 흐름 켜기 (모든 링크·포트 흐름 표시)'
+              }
+              aria-pressed={showGlobalPacketFlow}
+              aria-label={showGlobalPacketFlow ? '전체 패킷 흐름 끄기' : '전체 패킷 흐름 켜기'}
+              onClick={() => {
+                setShowGlobalPacketFlow((v) => {
+                  const next = !v
+                  if (next) setSimPaused(false)
+                  return next
+                })
+              }}
+            >
+              {showGlobalPacketFlow ? (
+                <Pause className="h-4 w-4" strokeWidth={2} />
+              ) : (
+                <Play className="h-4 w-4 pl-0.5" strokeWidth={2} />
+              )}
+            </button>
+            <button
+              type="button"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-slate-700 hover:border-slate-300 hover:bg-slate-100/90"
+              title="트래픽 배율 낮추기"
+              aria-label="트래픽 배율 낮추기"
+              onClick={() => setTrafficScale((s) => clamp(Number(s) - 0.25, 0.2, 4))}
+            >
+              <SkipBack className="h-4 w-4" strokeWidth={2} />
+            </button>
+            <button
+              type="button"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-slate-700 hover:border-slate-300 hover:bg-slate-100/90"
+              title="멈춤 — 시뮬 일시정지 및 전체 흐름 끄기"
+              aria-label="멈춤"
+              onClick={() => {
+                setSimPaused(true)
+                setShowGlobalPacketFlow(false)
+              }}
+            >
+              <Square className="h-3.5 w-3.5" strokeWidth={2.25} />
+            </button>
+            <button
+              type="button"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-slate-700 hover:border-slate-300 hover:bg-slate-100/90"
+              title="트래픽 배율 높이기"
+              aria-label="트래픽 배율 높이기"
+              onClick={() => setTrafficScale((s) => clamp(Number(s) + 0.25, 0.2, 4))}
+            >
+              <SkipForward className="h-4 w-4" strokeWidth={2} />
+            </button>
+          </div>
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.7),transparent_45%)] opacity-90" />
+          <canvas ref={particleCanvasRef} className="absolute inset-0 pointer-events-none" />

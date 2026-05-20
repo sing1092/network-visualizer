@@ -1,0 +1,291 @@
+.nv-app {
+  height: 100svh;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.nv-sidebar {
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nv-sidebarHeader {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nv-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: var(--text-h);
+  text-align: left;
+}
+
+.nv-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.nv-label {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.nv-input {
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 85%, black 15%);
+  color: var(--text-h);
+  border-radius: 8px;
+  padding: 10px 10px;
+  outline: none;
+}
+
+.nv-input:focus {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent 75%);
+}
+
+.nv-primaryBtn {
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--text-h);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.nv-primaryBtn:hover {
+  box-shadow: var(--shadow);
+}
+
+.nv-previewRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.nv-previewImg {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: color-mix(in srgb, var(--bg) 85%, black 15%);
+}
+
+.nv-previewMeta {
+  min-width: 0;
+}
+
+.nv-previewName {
+  font-size: 13px;
+  color: var(--text-h);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nv-previewSub {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.nv-listWrap {
+  padding: 14px 14px 16px;
+  overflow: auto;
+  flex: 1;
+}
+
+.nv-listTitle {
+  font-size: 12px;
+  text-align: left;
+  margin-bottom: 10px;
+  opacity: 0.85;
+}
+
+.nv-empty {
+  padding: 12px;
+  text-align: left;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  opacity: 0.85;
+}
+
+.nv-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nv-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.nv-itemMain {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 85%, black 15%);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: grab;
+  user-select: none;
+  text-align: left;
+}
+
+.nv-itemMain:active {
+  cursor: grabbing;
+}
+
+.nv-itemMain:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--accent-border);
+}
+
+.nv-itemImg {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.nv-itemText {
+  min-width: 0;
+}
+
+.nv-itemName {
+  font-size: 13px;
+  color: var(--text-h);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nv-itemSub {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.nv-dangerBtn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+  border-radius: 10px;
+  padding: 10px 10px;
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+.nv-dangerBtn:hover {
+  border-color: color-mix(in srgb, red 50%, var(--border) 50%);
+  box-shadow: var(--shadow);
+}
+
+.nv-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nv-canvasHeader {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nv-canvasTitle {
+  font-size: 18px;
+  color: var(--text-h);
+  text-align: left;
+}
+
+.nv-canvasHint {
+  font-size: 12px;
+  opacity: 0.8;
+  text-align: right;
+}
+
+.nv-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--border) 55%, transparent 45%) 1px, transparent
+          0) 0 0 / 18px 18px,
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--bg) 90%, black 10%),
+      color-mix(in srgb, var(--bg) 75%, black 25%)
+    );
+}
+
+.nv-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+}
+
+.nv-nodeImg {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: color-mix(in srgb, var(--bg) 85%, black 15%);
+}
+
+.nv-nodeLabel {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 85%, black 15%);
+  color: var(--text-h);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .nv-app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .nv-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
